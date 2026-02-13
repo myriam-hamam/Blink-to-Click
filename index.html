@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blink-to-Click Web App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Blink-to-Click Web App</h1>
+        <p id="instructions">Blink to trigger clicks! Say "single click" or "double click" for voice commands. Ensure your face is well-lit and centered.</p>
+    </header>
+
+    <main>
+        <div id="video-container">
+            <video id="webcam" width="640" height="480" autoplay muted aria-label="Webcam feed for blink detection"></video>
+            <canvas id="overlay" width="640" height="480" aria-label="Overlay for face mesh visualization"></canvas>
+            <div id="loading">Initializing camera and face detection...</div>
+        </div>
+
+        <div id="status">
+            <p id="blink-status">Status: Waiting for blink...</p>
+            <p id="voice-status">Voice: Listening...</p>
+        </div>
+
+        <div class="buttons">
+            <button id="btnClick" class="btn" aria-label="Trigger single click">LEFT CLICK</button>
+            <button id="btnDoubleClick" class="btn" aria-label="Trigger double click">DOUBLE CLICK</button>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
