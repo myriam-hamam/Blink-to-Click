@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+venv*/
+.venv/
+pyvenv.cfg
+
+# IDE / editor
+.idea/
+*.iml
+workspace.xml
+misc.xml
+modules.xml
+deviceManager.xml
+caches/
+libraries/
+.vscode/
+settings.json
+
+# Flutter / Android local files
+.dart_tool/
+build/
+android/local.properties
